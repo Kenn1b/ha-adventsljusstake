@@ -1,0 +1,6 @@
+# Knapp för att slå på/av adventsljusstaken från dashboarden
+type: tile
+entity: input_boolean.adventsljusstakar_uppe
+name: Adventsljusstakar
+tap_action:
+  action: toggle

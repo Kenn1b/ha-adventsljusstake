@@ -1,0 +1,14 @@
+# ─────────────────────────────────────────────────────────────
+#  Hjälpare som styr när adventsljusstaken visas på dashboarden
+#
+#  Enklast: skapa den i gränssnittet
+#    Inställningar → Enheter & tjänster → Hjälpare → Skapa hjälpare → Växel
+#    Namn: Adventsljusstakar uppe   Ikon: mdi:candelabra
+#    (entitets-ID blir input_boolean.adventsljusstakar_uppe)
+#
+#  Eller lägg in detta i configuration.yaml och starta om:
+# ─────────────────────────────────────────────────────────────
+input_boolean:
+  adventsljusstakar_uppe:
+    name: Adventsljusstakar uppe
+    icon: mdi:candelabra

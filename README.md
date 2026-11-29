@@ -1,0 +1,62 @@
+# 🕯️ Adventsljusstake för Home Assistant
+
+Ett animerat dashboard-kort som räknar ner till julafton med en adventsljusstake som sköter sig själv.
+
+![Adventsljusstaken](skarmbild.png)
+
+## Det här gör kortet
+
+- **Tänder ett nytt ljus varje adventssöndag** helt automatiskt.
+- **Ljusen brinner sakta ner.** Varje ljus krymper från tändningen och är en stump efter tre veckor, så första ljuset är nere på 4:e advent. Lågan följer med ner.
+- **Stearin rinner** längs de tända ljusen.
+- **Röda ljus och granris med röda bär** runt staken.
+- **Nedräkning** till julafton, och vilken dag nästa advent infaller ("2:a advent på söndag").
+- **Julafton, juldagarna och nyår:** "God jul" och på nyårsafton "Gott nytt år!" med fyrverkerier.
+- **Julgranskulor som gungar** till höger, eller en glimmande stjärna.
+
+## Krav
+
+- [button-card](https://github.com/custom-cards/button-card), som installeras via Marketplace (eller HACS på äldre Home Assistant).
+
+## Filer
+
+| Fil | Innehåll |
+|-----|----------|
+| [`adventsljusstake.yaml`](adventsljusstake.yaml) | Själva kortet, som alltid visas |
+| [`adventsljusstake-conditional.yaml`](adventsljusstake-conditional.yaml) | Kortet inslaget i ett villkor, så att det bara visas när ljusstakarna är framme |
+| [`input_boolean.yaml`](input_boolean.yaml) | Hjälparen (växeln) som styr villkoret |
+| [`knapp.yaml`](knapp.yaml) | En knapp för att slå på och av växeln från dashboarden |
+
+## Installation
+
+### Enkel variant: kortet visas alltid
+
+1. Öppna din dashboard och välj **Redigera** → **Lägg till kort** → **Manuellt**.
+2. Klistra in innehållet i [`adventsljusstake.yaml`](adventsljusstake.yaml).
+3. Spara.
+
+### Med växel: kortet visas bara när ljusstakarna är framme
+
+1. Skapa hjälparen enligt [`input_boolean.yaml`](input_boolean.yaml). Det går antingen i gränssnittet under **Inställningar** → **Enheter & tjänster** → **Hjälpare** → **Skapa hjälpare** → **Växel**, eller i `configuration.yaml`.
+2. Lägg till ett manuellt kort med innehållet i [`adventsljusstake-conditional.yaml`](adventsljusstake-conditional.yaml).
+3. Lägg gärna till knappen i [`knapp.yaml`](knapp.yaml) på valfri plats, så kan du slå på kortet när ljusstakarna tas fram och stänga av det efter jul.
+
+Växeln kan även användas i dina automationer, till exempel för att bara tända adventsbelysningen när ljusstakarna är uppe.
+
+## Inställningar
+
+Under `variables` högst upp i koden:
+
+| Variabel | Värden | Beskrivning |
+|----------|--------|-------------|
+| `motiv` | `kulor` / `stjarna` | Julgranskulor eller en stjärna till höger |
+| `stor` | `true` / `false` | Stor text eller kompakt läge |
+
+Kortet har svart bakgrund. Vill du ha en annan ändrar du `background` under `styles` → `card`.
+
+## Så räknas datumen ut
+
+- 4:e advent är söndagen före juldagen, och de andra adventssöndagarna ligger en vecka före varandra.
+- Ett ljus tänds kl. 00:00 på sin adventssöndag.
+- Brinntiden är tiden mellan 1:a och 4:e advent, alltså 21 dygn.
+- Kortet uppdateras när `sun.sun` ändras, vilket sker flera gånger i timmen.
