@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/Kenn1b/kenn1b/main/assets/logo.svg" width="72" align="right" alt="Kenn1b">
+
 # 🕯️ Adventsljusstake för Home Assistant
 
 Ett animerat dashboard-kort som räknar ner till julafton med en adventsljusstake som sköter sig själv.
