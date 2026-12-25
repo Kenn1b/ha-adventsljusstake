@@ -6,6 +6,10 @@ Ett animerat dashboard-kort som räknar ner till julafton med en adventsljusstak
 
 ![Adventsljusstaken](skarmbild.png)
 
+Från julafton byts ljusen mot en julgran:
+
+![Julgranen](skarmbild-jul.png)
+
 ## Det här gör kortet
 
 - **Tänder ett nytt ljus varje adventssöndag** helt automatiskt.
@@ -14,6 +18,7 @@ Ett animerat dashboard-kort som räknar ner till julafton med en adventsljusstak
 - **Röda ljus och granris med röda bär** runt staken.
 - **Nedräkning** till julafton, och vilken dag nästa advent infaller ("2:a advent på söndag").
 - **Julafton, juldagarna och nyår:** "God jul" och på nyårsafton "Gott nytt år!" med fyrverkerier.
+- **Julgran från den 24 december.** Ljusen byts mot en gran med blinkande ljus, kulor och en stjärna i toppen. Till nästa advent kommer ljusen tillbaka av sig själva.
 - **Julgranskulor som gungar** till höger, eller en glimmande stjärna.
 
 ## Krav
@@ -61,4 +66,5 @@ Kortet har svart bakgrund. Vill du ha en annan ändrar du `background` under `st
 - 4:e advent är söndagen före juldagen, och de andra adventssöndagarna ligger en vecka före varandra.
 - Ett ljus tänds kl. 00:00 på sin adventssöndag.
 - Brinntiden är tiden mellan 1:a och 4:e advent, alltså 21 dygn.
+- Granen visas från julafton (24 december) och så länge kortet är framme efter jul.
 - Kortet uppdateras när `sun.sun` ändras, vilket sker flera gånger i timmen.

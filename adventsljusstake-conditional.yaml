@@ -179,5 +179,49 @@ card:
           : motiv === 'kulor'
             ? `<svg viewBox='0 -4 96 120' width='${stor ? 108 : 86}' height='${stor ? 134 : 107}' style='flex-shrink:0'>${k}${g}</svg>`
             : `<svg viewBox='36 -8 60 62' width='108' height='112' style='flex-shrink:0'>${star}</svg>`;
-        return `<div style='display:flex;align-items:center;gap:12px;width:100%'><svg viewBox='0 30 132 88' width='118' height='79' style='flex-shrink:0'>${defs}<rect x='12' y='112' width='8' height='5' rx='1' fill='#6E5A3E'/><rect x='112' y='112' width='8' height='5' rx='1' fill='#6E5A3E'/><rect x='4' y='106' width='124' height='7' rx='3' fill='#8C7350'/><rect x='6' y='106' width='120' height='2' rx='1' fill='#C2A36E' opacity='0.7'/>${c}${gran}</svg><div style='flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;text-align:center;align-items:center;line-height:1.15'><span style='font-size:${dl > 0 ? (stor ? 32 : 26) : stor ? 32 : 26}px;font-weight:500;color:#fff;line-height:1;white-space:${nyar ? 'normal' : 'nowrap'}'>${big}${dl > 0 ? `<span style='font-size:${stor ? 24 : 20}px;font-weight:400;margin-left:8px;color:${stor ? '#aaa' : '#fff'}'>${dl === 1 ? 'dag' : 'dagar'}${stor ? ' till julafton' : ''}</span>` : ''}</span>${stor && dl > 0 ? '' : `<span style='font-size:${stor ? 24 : 20}px;color:#aaa'>${rub}</span>`}<span style='font-size:${stor ? 17 : 14}px;color:#B0A084'>${und}</span></div>${hoger}</div>`;
+        // Julgranen, som ersätter ljusen från och med julafton
+        let gg = '',
+          gp = '';
+        for (let r = 8; r >= 0; r--) {
+          const ty = 26 + r * 9.5;
+          const w = 3 + r * 4.4;
+          const m = Math.max(2, Math.round(w / 3.4));
+          for (let i = 0; i <= m; i++) {
+            const u = -1 + (2 * i) / m;
+            gg += kvist(50 + u * w, ty + (gr() - 0.5) * 3, 90 - u * 52 + (gr() - 0.5) * 16, 11 + gr() * 3);
+          }
+        }
+        [
+          [50, 38],
+          [42, 52],
+          [58, 57],
+          [35, 71],
+          [51, 71],
+          [66, 77],
+          [27, 91],
+          [44, 90],
+          [60, 95],
+          [75, 102],
+          [36, 107],
+          [53, 110],
+        ].forEach(([lx, ly], i) => {
+          gp += `<circle cx='${lx}' cy='${ly}' r='5' fill='url(#julglod)'/><circle cx='${lx}' cy='${ly}' r='1.5' fill='#FFE9A8'><animate attributeName='opacity' values='1;0.45;1' dur='${(2.4 + (i % 5) * 0.5).toFixed(1)}s' repeatCount='indefinite'/></circle>`;
+        });
+        [
+          [46, 62, 4, '#9E3B32'],
+          [59, 47, 3.2, '#D4AF37'],
+          [57, 84, 4.4, '#D4AF37'],
+          [33, 82, 4, '#B0A084'],
+          [71, 91, 4, '#9E3B32'],
+          [22, 104, 4.2, '#D4AF37'],
+          [45, 101, 4.4, '#9E3B32'],
+          [64, 107, 4, '#B0A084'],
+        ].forEach(([kx, ky, kr, kf]) => {
+          gp += `<circle cx='${kx}' cy='${ky}' r='${kr}' fill='${kf}'/><circle cx='${kx - kr * 0.35}' cy='${ky - kr * 0.4}' r='${kr * 0.28}' fill='#fff' opacity='0.4'/>`;
+        });
+        const vanster =
+          dl <= 0
+            ? `<svg viewBox='0 0 100 134' width='${stor ? 100 : 80}' height='${stor ? 134 : 107}' style='flex-shrink:0'>${defs}<rect x='46' y='108' width='8' height='20' fill='#6E5A3E'/><rect x='35' y='126' width='30' height='6' rx='3' fill='#8C7350'/><rect x='37' y='126' width='26' height='2' rx='1' fill='#C2A36E' opacity='0.7'/><path d='M50,20L10,112Q50,122 90,112Z' fill='#1B3323'/>${gg}${gp}<g transform='translate(20.3 5.9) scale(0.45)'>${star}</g></svg>`
+            : `<svg viewBox='0 30 132 88' width='118' height='79' style='flex-shrink:0'>${defs}<rect x='12' y='112' width='8' height='5' rx='1' fill='#6E5A3E'/><rect x='112' y='112' width='8' height='5' rx='1' fill='#6E5A3E'/><rect x='4' y='106' width='124' height='7' rx='3' fill='#8C7350'/><rect x='6' y='106' width='120' height='2' rx='1' fill='#C2A36E' opacity='0.7'/>${c}${gran}</svg>`;
+        return `<div style='display:flex;align-items:center;gap:12px;width:100%'>${vanster}<div style='flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;text-align:center;align-items:center;line-height:1.15'><span style='font-size:${dl > 0 ? (stor ? 32 : 26) : stor ? 32 : 26}px;font-weight:500;color:#fff;line-height:1;white-space:${nyar ? 'normal' : 'nowrap'}'>${big}${dl > 0 ? `<span style='font-size:${stor ? 24 : 20}px;font-weight:400;margin-left:8px;color:${stor ? '#aaa' : '#fff'}'>${dl === 1 ? 'dag' : 'dagar'}${stor ? ' till julafton' : ''}</span>` : ''}</span>${stor && dl > 0 ? '' : `<span style='font-size:${stor ? 24 : 20}px;color:#aaa'>${rub}</span>`}<span style='font-size:${stor ? 17 : 14}px;color:#B0A084'>${und}</span></div>${hoger}</div>`;
       ]]]
