@@ -1,0 +1,139 @@
+# ──────────────────────────────────────────────
+#  Adventsljusstake, stilren variant – visas bara när
+#  input_boolean.adventsljusstakar_uppe är på
+#  Kräver: custom:button-card + hjälparen i input_boolean.yaml
+# ──────────────────────────────────────────────
+type: conditional
+conditions:
+  - condition: state
+    entity: input_boolean.adventsljusstakar_uppe
+    state: "on"
+card:
+  type: custom:button-card
+  show_name: false
+  show_icon: false
+  show_state: false
+  show_label: false
+  tap_action:
+    action: none
+  triggers_update:
+    - sun.sun
+  variables:
+    stor: true
+    datum: ''
+  styles:
+    card:
+      - background: '#000'
+      - color: '#fff'
+      - border-radius: 16px
+      - padding: 14px 12px
+      - font-family: "'Inter','Segoe UI',system-ui,sans-serif"
+    grid:
+      - grid-template-areas: '"j"'
+      - grid-template-columns: 1fr
+    custom_fields:
+      j:
+        - justify-self: stretch
+        - width: 100%
+  custom_fields:
+    j: |
+      [[[
+        const now = variables.datum ? new Date(variables.datum) : new Date();
+        const stor = !!variables.stor;
+        const D = 86400000;
+        const y = now.getMonth() < 6 ? now.getFullYear() - 1 : now.getFullYear();
+        const wd = new Date(y, 11, 25).getDay();
+        const a4 = new Date(y, 11, 25 - (wd === 0 ? 7 : wd));
+        const a1 = new Date(y, 11, a4.getDate() - 21);
+        const t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const ds = Math.round((t - a1) / D);
+        const n = ds < 0 ? 0 : Math.min(4, Math.floor(ds / 7) + 1);
+        const dl = Math.round((new Date(y, 11, 24) - t) / D);
+        const H = '#B0A084',
+          G = '#F2C94C';
+        const lage = dl <= -9 ? 'fortsattning' : dl <= -7 ? 'raketer' : t > a4 ? 'gran' : 'ljus';
+        const nx = ['1:a', '2:a', '3:e', '4:e'];
+        const man = [
+          'jan',
+          'feb',
+          'mars',
+          'april',
+          'maj',
+          'juni',
+          'juli',
+          'aug',
+          'sep',
+          'okt',
+          'nov',
+          'dec',
+        ];
+        let und = '';
+        if (ds >= 0 && ds <= 21 && ds % 7 === 0) {
+          und = nx[n - 1] + ' advent idag';
+        } else if (n < 4) {
+          const nd = new Date(y, 11, a4.getDate() - 21 + 7 * n);
+          const dd = Math.round((nd - t) / D);
+          und =
+            nx[n] +
+            ' advent ' +
+            (dd === 1 ? 'imorgon' : dd < 7 ? 'på söndag' : nd.getDate() + ' ' + man[nd.getMonth()]);
+        }
+        let big = 'God jul',
+          rub = '& gott nytt år';
+        if (lage === 'fortsattning') {
+          big = 'God fortsättning ✨';
+          rub = '';
+          und = '';
+        } else if (lage === 'raketer') {
+          big = dl === -7 ? 'Gott nytt år!' : 'Gott nytt år! ✨';
+          rub = dl === -7 ? 'idag är det nyårsafton' : String(now.getFullYear());
+          und = '';
+        } else if (dl > 0) {
+          big = dl + (dl === 1 ? ' dag' : ' dagar');
+          rub = 'till julafton';
+        } else if (dl === 0) {
+          rub = 'idag är det julafton';
+        }
+        let bild = '';
+        if (lage === 'ljus') {
+          let c = '';
+          for (let i = 0; i < 4; i++) {
+            const on = i < n;
+            const x = 14 + i * 24;
+            const tand = new Date(a1.getFullYear(), a1.getMonth(), a1.getDate() + 7 * i);
+            const f = on ? Math.max(0, Math.min(1, (now - tand) / (21 * D))) : 0;
+            const h = Math.round(42 - f * 26);
+            c += `<rect x='${x - 4}' y='${70 - h}' width='8' height='${h}' fill='${on ? H : '#4a443a'}'/>`;
+            if (on) {
+              const b = 70 - h - 3;
+              c += `<path d='M${x} ${b - 13} Q${x + 5} ${b - 5} ${x} ${b} Q${x - 5} ${b - 5} ${x} ${b - 13}Z' fill='${G}'/>`;
+            }
+          }
+          bild = `<svg viewBox='0 8 100 66' width='${stor ? 124 : 100}' height='${stor ? 82 : 66}' style='flex-shrink:0'>${c}<path d='M4 71 H96' stroke='#555' stroke-width='1.5'/></svg>`;
+        }
+        if (lage === 'gran') {
+          bild = `<svg viewBox='0 0 64 80' width='${stor ? 77 : 62}' height='${stor ? 96 : 78}' style='flex-shrink:0' fill='none' stroke='${H}' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><path d='M32 14 L44 30 H38 L50 48 H43 L57 67 H7 L21 48 H14 L26 30 H20 Z'/><path d='M32 67 V76'/><path d='M32 2 L33.4 5.6 L37 7 L33.4 8.4 L32 12 L30.6 8.4 L27 7 L30.6 5.6 Z' fill='${G}' stroke='none'/></svg>`;
+        }
+        if (lage === 'raketer' && dl === -7) {
+          const sm = (cx, cy, r, m, f) => {
+            let s = '';
+            for (let i = 0; i < m; i++) {
+              const a = (i * 2 * Math.PI) / m;
+              const c1 = Math.cos(a),
+                s1 = Math.sin(a);
+              s += `<path d='M${(cx + c1 * r * 0.35).toFixed(1)} ${(cy + s1 * r * 0.35).toFixed(1)} L${(cx + c1 * r).toFixed(1)} ${(cy + s1 * r).toFixed(1)}' stroke='${f}'/>`;
+            }
+            return s;
+          };
+          const rak = (x, yy, a, k) =>
+            `<g transform='translate(${x} ${yy}) rotate(${a}) scale(${k})' stroke='${H}'><path d='M-4 -6 H4 V10 H-4 Z'/><path d='M-6 -6 L0 -16 L6 -6 Z'/><path d='M0 10 V30'/></g>`;
+          const flyg = (x0, x1, y1, r, m, f, k, d, b) => {
+            const vin = Math.round((Math.atan2(x1 - x0, 100 - y1) * 180) / Math.PI);
+            const tid = `dur='${d}s' begin='${b}s' repeatCount='indefinite'`;
+            return `<g opacity='0'><animateTransform attributeName='transform' type='translate' values='${x0} 100;${x1} ${y1};${x1} ${y1}' keyTimes='0;0.38;1' calcMode='spline' keySplines='0.2 0.6 0.5 1;0 0 1 1' ${tid}/><animate attributeName='opacity' values='1;1;0;0' keyTimes='0;0.37;0.39;1' ${tid}/>${rak(0, 0, vin, k)}</g><g transform='translate(${x1} ${y1})'><g opacity='0'><animateTransform attributeName='transform' type='scale' values='0.05;0.05;1;1.15' keyTimes='0;0.38;0.58;1' calcMode='spline' keySplines='0 0 1 1;0.1 0.7 0.3 1;0 0 1 1' ${tid}/><animate attributeName='opacity' values='0;0;1;1;0;0' keyTimes='0;0.38;0.39;0.62;0.88;1' ${tid}/>${sm(0, 0, r, m, f)}</g></g>`;
+          };
+          bild = `<svg viewBox='0 0 100 80' width='${stor ? 120 : 98}' height='${stor ? 96 : 78}' style='flex-shrink:0' fill='none' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'>${flyg(58, 72, 25, 21, 12, G, 0.8, 4.2, 0)}${flyg(34, 22, 20, 14, 10, H, 0.7, 4.2, -1.5)}${flyg(46, 44, 50, 11, 8, G, 0.55, 4.2, -2.9)}</svg>`;
+        }
+        const rad = (tx, st) => (tx ? `<span style='${st}'>${tx}</span>` : '');
+        return `<div style='display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%'><div style='flex:1;display:flex;flex-direction:column;gap:4px;min-width:0;text-align:left;align-items:flex-start;line-height:1.15'>${rad(big, `font-size:${lage === 'fortsattning' ? (stor ? 28 : 24) : stor ? 34 : 28}px;font-weight:500;color:#fff;white-space:nowrap`)}${rad(rub, `font-size:${stor ? 17 : 15}px;color:${H}`)}${rad(und, `font-size:${stor ? 15 : 14}px;color:#888`)}</div>${bild}</div>`;
+      ]]]

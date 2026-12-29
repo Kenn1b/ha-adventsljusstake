@@ -21,6 +21,22 @@ Från julafton byts ljusen mot en julgran:
 - **Julgran från den 24 december.** Ljusen byts mot en gran med blinkande ljus, kulor och en stjärna i toppen. Till nästa advent kommer ljusen tillbaka av sig själva.
 - **Julgranskulor som gungar** till höger, eller en glimmande stjärna.
 
+## Stilren variant
+
+Vill du ha något lugnare finns samma idé i tunna linjer och en enda accentfärg:
+
+![Den stilrena varianten](skarmbild-stilren.png)
+
+| Period | Kortet visar |
+|--------|--------------|
+| Till och med 4:e advent | Fyra smala ljus och nedräkning till julafton. Ett ljus till tänds varje advent, och de brinner ner. |
+| Efter 4:e advent till 30 december | En gran i konturlinjer, med nedräkning fram till julafton och sedan "God jul" |
+| 31 december | "Gott nytt år!" med raketer som flyger upp och exploderar |
+| 1 januari | "Gott nytt år! ✨" och årtalet |
+| Från 2 januari | "God fortsättning ✨" |
+
+Allt står stilla utom raketerna på nyårsafton.
+
 ## Krav
 
 - [button-card](https://github.com/custom-cards/button-card), som installeras via Marketplace (eller HACS på äldre Home Assistant).
@@ -31,10 +47,14 @@ Från julafton byts ljusen mot en julgran:
 |-----|----------|
 | [`adventsljusstake.yaml`](adventsljusstake.yaml) | Själva kortet, som alltid visas |
 | [`adventsljusstake-conditional.yaml`](adventsljusstake-conditional.yaml) | Kortet inslaget i ett villkor, så att det bara visas när ljusstakarna är framme |
+| [`adventsljusstake-stilren.yaml`](adventsljusstake-stilren.yaml) | Den stilrena varianten, som alltid visas |
+| [`adventsljusstake-stilren-conditional.yaml`](adventsljusstake-stilren-conditional.yaml) | Den stilrena varianten inslagen i samma villkor |
 | [`input_boolean.yaml`](input_boolean.yaml) | Hjälparen (växeln) som styr villkoret |
 | [`knapp.yaml`](knapp.yaml) | En knapp för att slå på och av växeln från dashboarden |
 
 ## Installation
+
+Vill du ha den stilrena varianten använder du filerna med `stilren` i namnet i stället. Stegen är desamma.
 
 ### Enkel variant: kortet visas alltid
 
@@ -56,8 +76,9 @@ Under `variables` högst upp i koden:
 
 | Variabel | Värden | Beskrivning |
 |----------|--------|-------------|
-| `motiv` | `kulor` / `stjarna` | Julgranskulor eller en stjärna till höger |
+| `motiv` | `kulor` / `stjarna` | Julgranskulor eller en stjärna till höger (bara originalkortet) |
 | `stor` | `true` / `false` | Stor text eller kompakt läge |
+| `datum` | `''` / t.ex. `'2026-12-31T12:00'` | Provtitta på en annan dag. Lämna tomt för dagens datum (bara den stilrena varianten) |
 
 Kortet har svart bakgrund. Vill du ha en annan ändrar du `background` under `styles` → `card`.
 
@@ -66,5 +87,5 @@ Kortet har svart bakgrund. Vill du ha en annan ändrar du `background` under `st
 - 4:e advent är söndagen före juldagen, och de andra adventssöndagarna ligger en vecka före varandra.
 - Ett ljus tänds kl. 00:00 på sin adventssöndag.
 - Brinntiden är tiden mellan 1:a och 4:e advent, alltså 21 dygn.
-- Granen visas från julafton (24 december) och så länge kortet är framme efter jul.
+- Granen visas från julafton (24 december) och så länge kortet är framme efter jul. I den stilrena varianten visas den från dagen efter 4:e advent till och med 30 december.
 - Kortet uppdateras när `sun.sun` ändras, vilket sker flera gånger i timmen.
