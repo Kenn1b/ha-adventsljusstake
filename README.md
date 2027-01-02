@@ -32,10 +32,10 @@ Vill du ha något lugnare finns samma idé i tunna linjer och en enda accentfär
 | Till och med 4:e advent | Fyra smala ljus och nedräkning till julafton. Ett ljus till tänds varje advent, och de brinner ner. |
 | Efter 4:e advent till 30 december | En gran i konturlinjer, med nedräkning fram till julafton och sedan "God jul" |
 | 31 december | "Gott nytt år!" med raketer som flyger upp och exploderar |
-| 1 januari | "Gott nytt år! ✨" och årtalet |
-| Från 2 januari | "God fortsättning ✨" |
+| 1 januari | "Gott nytt år!" med tindrande stjärnor, och årtalet |
+| Från 2 januari | "God fortsättning" med tindrande stjärnor |
 
-Allt står stilla utom raketerna på nyårsafton:
+Rörelserna är små: lågorna fladdrar svagt, stjärnan i grantoppen glimmar och stjärnorna efter nyårshälsningen tindrar. På nyårsafton flyger raketerna upp och exploderar:
 
 ![Raketerna på nyårsafton](skarmbild-raketer.gif)
 

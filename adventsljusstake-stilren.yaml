@@ -5,8 +5,8 @@
 #  • Till och med 4:e advent: fyra smala ljus och nedräkning till julafton
 #  • Därefter till 30 december: en gran i konturlinjer
 #  • 31 december: raketer som flyger upp och exploderar
-#  • 1 januari: Gott nytt år! ✨
-#  • Från 2 januari: God fortsättning ✨
+#  • 1 januari: Gott nytt år! med tindrande stjärnor
+#  • Från 2 januari: God fortsättning med tindrande stjärnor
 #
 #  Inställningar (under variables):
 #    stor:  true     → större text                (false = kompakt)
@@ -55,6 +55,8 @@ custom_fields:
       const dl = Math.round((new Date(y, 11, 24) - t) / D);
       const H = '#B0A084',
         G = '#F2C94C';
+      const gnist = `<svg width='1.2em' height='1.2em' viewBox='0 0 24 24' fill='${G}' style='display:inline-block;vertical-align:-0.2em;margin-left:0.3em'><path class='tindra' d='M10 4L12 11L19 13L12 15L10 22L8 15L1 13L8 11Z'/><path class='tindra' style='animation-delay:-1s' d='M19 1L20 4L23 5L20 6L19 9L18 6L15 5L18 4Z'/><path class='tindra' style='animation-delay:-2s' d='M19.5 17L20.2 19.3L22.5 20L20.2 20.7L19.5 23L18.8 20.7L16.5 20L18.8 19.3Z'/></svg>`;
+      const css = `<style>.laga,.glimt,.tindra{transform-box:fill-box;transform-origin:center}.laga{transform-origin:50% 100%;animation:jfladder 2.4s ease-in-out infinite}.glimt{animation:jglimt 3.6s ease-in-out infinite}.tindra{animation:jtindra 3s ease-in-out infinite}@keyframes jfladder{0%,100%{transform:scale(1,1) rotate(0deg);opacity:1}22%{transform:scale(.94,1.1) rotate(2.5deg);opacity:.92}45%{transform:scale(1.05,.93) rotate(-2deg);opacity:1}68%{transform:scale(.96,1.06) rotate(-3deg);opacity:.9}84%{transform:scale(1.03,.97) rotate(1.5deg);opacity:1}}@keyframes jglimt{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.55}}@keyframes jtindra{0%,55%,100%{transform:scale(1) rotate(0deg);opacity:1}28%{transform:scale(.35) rotate(25deg);opacity:.25}}</style>`;
       const lage = dl <= -9 ? 'fortsattning' : dl <= -7 ? 'raketer' : t > a4 ? 'gran' : 'ljus';
       const nx = ['1:a', '2:a', '3:e', '4:e'];
       const man = [
@@ -85,11 +87,11 @@ custom_fields:
       let big = 'God jul',
         rub = '& gott nytt år';
       if (lage === 'fortsattning') {
-        big = 'God fortsättning ✨';
+        big = 'God fortsättning' + gnist;
         rub = '';
         und = '';
       } else if (lage === 'raketer') {
-        big = dl === -7 ? 'Gott nytt år!' : 'Gott nytt år! ✨';
+        big = dl === -7 ? 'Gott nytt år!' : 'Gott nytt år!' + gnist;
         rub = dl === -7 ? 'idag är det nyårsafton' : String(now.getFullYear());
         und = '';
       } else if (dl > 0) {
@@ -110,13 +112,13 @@ custom_fields:
           c += `<rect x='${x - 4}' y='${70 - h}' width='8' height='${h}' fill='${on ? H : '#4a443a'}'/>`;
           if (on) {
             const b = 70 - h - 3;
-            c += `<path d='M${x} ${b - 13} Q${x + 5} ${b - 5} ${x} ${b} Q${x - 5} ${b - 5} ${x} ${b - 13}Z' fill='${G}'/>`;
+            c += `<path d='M${x} ${b - 13} Q${x + 5} ${b - 5} ${x} ${b} Q${x - 5} ${b - 5} ${x} ${b - 13}Z' fill='${G}' class='laga' style='animation-duration:${[2.4, 2.9, 2.1, 2.6][i]}s;animation-delay:-${(i * 0.7).toFixed(1)}s'/>`;
           }
         }
         bild = `<svg viewBox='0 8 100 66' width='${stor ? 124 : 100}' height='${stor ? 82 : 66}' style='flex-shrink:0'>${c}<path d='M4 71 H96' stroke='#555' stroke-width='1.5'/></svg>`;
       }
       if (lage === 'gran') {
-        bild = `<svg viewBox='0 0 64 80' width='${stor ? 77 : 62}' height='${stor ? 96 : 78}' style='flex-shrink:0' fill='none' stroke='${H}' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><path d='M32 14 L44 30 H38 L50 48 H43 L57 67 H7 L21 48 H14 L26 30 H20 Z'/><path d='M32 67 V76'/><path d='M32 2 L33.4 5.6 L37 7 L33.4 8.4 L32 12 L30.6 8.4 L27 7 L30.6 5.6 Z' fill='${G}' stroke='none'/></svg>`;
+        bild = `<svg viewBox='0 0 64 80' width='${stor ? 77 : 62}' height='${stor ? 96 : 78}' style='flex-shrink:0' fill='none' stroke='${H}' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><path d='M32 14 L44 30 H38 L50 48 H43 L57 67 H7 L21 48 H14 L26 30 H20 Z'/><path d='M32 67 V76'/><path d='M32 2 L33.4 5.6 L37 7 L33.4 8.4 L32 12 L30.6 8.4 L27 7 L30.6 5.6 Z' fill='${G}' stroke='none' class='glimt'/></svg>`;
       }
       if (lage === 'raketer' && dl === -7) {
         const sm = (cx, cy, r, m, f) => {
@@ -139,5 +141,5 @@ custom_fields:
         bild = `<svg viewBox='0 0 100 80' width='${stor ? 120 : 98}' height='${stor ? 96 : 78}' style='flex-shrink:0' fill='none' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'>${flyg(58, 72, 25, 21, 12, G, 0.8, 4.2, 0)}${flyg(34, 22, 20, 14, 10, H, 0.7, 4.2, -1.5)}${flyg(46, 44, 50, 11, 8, G, 0.55, 4.2, -2.9)}</svg>`;
       }
       const rad = (tx, st) => (tx ? `<span style='${st}'>${tx}</span>` : '');
-      return `<div style='display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%'><div style='flex:1;display:flex;flex-direction:column;gap:4px;min-width:0;text-align:left;align-items:flex-start;line-height:1.15'>${rad(big, `font-size:${lage === 'fortsattning' ? (stor ? 28 : 24) : stor ? 34 : 28}px;font-weight:500;color:#fff;white-space:nowrap`)}${rad(rub, `font-size:${stor ? 17 : 15}px;color:${H}`)}${rad(und, `font-size:${stor ? 15 : 14}px;color:#888`)}</div>${bild}</div>`;
+      return css + `<div style='display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%'><div style='flex:1;display:flex;flex-direction:column;gap:4px;min-width:0;text-align:left;align-items:flex-start;line-height:1.15'>${rad(big, `font-size:${lage === 'fortsattning' ? (stor ? 28 : 24) : stor ? 34 : 28}px;font-weight:500;color:#fff;white-space:nowrap`)}${rad(rub, `font-size:${stor ? 17 : 15}px;color:${H}`)}${rad(und, `font-size:${stor ? 15 : 14}px;color:#888`)}</div>${bild}</div>`;
     ]]]
