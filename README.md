@@ -35,7 +35,9 @@ Vill du ha något lugnare finns samma idé i tunna linjer och en enda accentfär
 | 1 januari | "Gott nytt år! ✨" och årtalet |
 | Från 2 januari | "God fortsättning ✨" |
 
-Allt står stilla utom raketerna på nyårsafton.
+Allt står stilla utom raketerna på nyårsafton:
+
+![Raketerna på nyårsafton](skarmbild-raketer.gif)
 
 ## Krav
 
