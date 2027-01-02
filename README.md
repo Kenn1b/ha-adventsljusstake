@@ -4,13 +4,23 @@
 
 Ett animerat dashboard-kort som räknar ner till julafton med en adventsljusstake som sköter sig själv.
 
+Kortet finns i två varianter. Båda visar här samma dag, 3:e advent:
+
+| Original | Stilren |
+|:--------:|:-------:|
+| <img src="skarmbild-original-3advent.png" alt="Originalkortet med röda ljus, granris och julgranskulor" width="400"> | <img src="skarmbild-stilren-3advent.png" alt="Den stilrena varianten med fyra smala ljus" width="400"> |
+| Röda ljus, granris, rinnande stearin och julgranskulor | Tunna linjer, en accentfärg och små rörelser |
+| [Läs mer](#originalkortet) · [`adventsljusstake.yaml`](adventsljusstake.yaml) | [Läs mer](#stilren-variant) · [`adventsljusstake-stilren.yaml`](adventsljusstake-stilren.yaml) |
+
+Båda räknar ut datumen själva, tänder ett nytt ljus varje advent och börjar om från början till nästa jul.
+
+## Originalkortet
+
 ![Adventsljusstaken](skarmbild.png)
 
 Från julafton byts ljusen mot en julgran:
 
 ![Julgranen](skarmbild-jul.png)
-
-## Det här gör kortet
 
 - **Tänder ett nytt ljus varje adventssöndag** helt automatiskt.
 - **Ljusen brinner sakta ner.** Varje ljus krymper från tändningen och är en stump efter tre veckor, så första ljuset är nere på 4:e advent. Lågan följer med ner.
@@ -25,7 +35,7 @@ Från julafton byts ljusen mot en julgran:
 
 Vill du ha något lugnare finns samma idé i tunna linjer och en enda accentfärg:
 
-![Den stilrena varianten](skarmbild-stilren.png)
+<img src="skarmbild-stilren.png" alt="Den stilrena varianten från 3:e advent till God fortsättning" width="520">
 
 | Period | Kortet visar |
 |--------|--------------|
@@ -47,8 +57,8 @@ Rörelserna är små: lågorna fladdrar svagt, stjärnan i grantoppen glimmar oc
 
 | Fil | Innehåll |
 |-----|----------|
-| [`adventsljusstake.yaml`](adventsljusstake.yaml) | Själva kortet, som alltid visas |
-| [`adventsljusstake-conditional.yaml`](adventsljusstake-conditional.yaml) | Kortet inslaget i ett villkor, så att det bara visas när ljusstakarna är framme |
+| [`adventsljusstake.yaml`](adventsljusstake.yaml) | Originalkortet, som alltid visas |
+| [`adventsljusstake-conditional.yaml`](adventsljusstake-conditional.yaml) | Originalkortet inslaget i ett villkor, så att det bara visas när ljusstakarna är framme |
 | [`adventsljusstake-stilren.yaml`](adventsljusstake-stilren.yaml) | Den stilrena varianten, som alltid visas |
 | [`adventsljusstake-stilren-conditional.yaml`](adventsljusstake-stilren-conditional.yaml) | Den stilrena varianten inslagen i samma villkor |
 | [`input_boolean.yaml`](input_boolean.yaml) | Hjälparen (växeln) som styr villkoret |
